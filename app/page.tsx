@@ -22,12 +22,15 @@ export default function Home() {
             <a className="button button-ghost" href="/Muhammad-Khan-Resume.pdf" target="_blank">Read my resume <span>↗</span></a>
           </div>
         </div>
-        <div className="hero-visual" aria-label="A small snapshot of Muhammad's engineering focus">
-          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="core-card"><span className="core-label">CURRENT MODE</span><strong>SHIP<br />USEFUL<br />THINGS.</strong><div className="core-footer"><span>AI</span><span>BACKEND</span><span>CLOUD</span></div></div>
-          <span className="float-note note-one">prompt caching<br /><b>−33% tokens</b></span>
-          <span className="float-note note-two">deployments<br /><b>40% faster</b></span>
-        </div>
+        <figure className="hero-photo">
+          <div className="photo-frame">
+            <img src="/muhammad-khan-portrait.jpg" alt="Muhammad Khan standing beside the lagoon at the Palace of Fine Arts" width="1013" height="1800" fetchPriority="high" />
+            <span className="photo-wash" aria-hidden="true" />
+          </div>
+          <figcaption><span>THE PERSON BEHIND THE SYSTEMS</span><span>SF · 2025</span></figcaption>
+          <span className="photo-note note-one">prompt caching<br /><b>−33% tokens</b></span>
+          <span className="photo-note note-two">deployments<br /><b>40% faster</b></span>
+        </figure>
       </section>
 
       <div className="ticker" aria-hidden="true"><div>LLM SYSTEMS <span>✦</span> BACKEND ENGINEERING <span>✦</span> CLOUD INFRASTRUCTURE <span>✦</span> PRODUCTION MINDSET <span>✦</span></div></div>
