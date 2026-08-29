@@ -1,8 +1,4 @@
-const projects = [
-  { index: "01", name: "AirOps AI", eyebrow: "AIRLINE RECOVERY, WITHOUT THE GUESSWORK", description: "A disruption prediction and recovery platform that models network-wide impact, ranks recovery options, and keeps every controller decision traceable.", outcome: "73 passing tests + production build", tags: ["Angular", ".NET", "PostgreSQL", "Event-driven"] },
-  { index: "02", name: "SakinaAI", eyebrow: "LOCAL AI WITH SAFETY BUILT IN", description: "A self-hosted student wellness assistant, fine-tuned on 2,200 dialogues and gated by a 120-prompt adversarial safety suite before changes ship.", outcome: "Llama 3.1 8B, tuned + quantized locally", tags: ["QLoRA", "MLX", "Ollama", "LLM-as-judge"] },
-  { index: "03", name: "Parked Vehicle Detection", eyebrow: "COMPUTER VISION IN THE REAL WORLD", description: "A modular parking occupancy system with a custom YOLOv8 model, automated dataset conversion, and live inference across images and video.", outcome: "End-to-end ML pipeline", tags: ["Python", "OpenCV", "YOLOv8", "Flask"] },
-];
+import { ProjectCarousel } from "./ProjectCarousel";
 
 const skills = ["Go", "Python", "C#", "JavaScript", "Angular", "React", ".NET", "FastAPI", "AWS", "Docker", "Kubernetes", "PostgreSQL", "Redis", "TensorFlow"];
 
@@ -38,13 +34,7 @@ export default function Home() {
 
       <section className="section projects" id="work">
         <div className="section-heading"><div><span className="section-number">01 / SELECTED WORK</span><h2>Built to leave<br />the demo stage.</h2></div><p>Three projects where the hard part wasn&apos;t the idea — it was making the whole system work.</p></div>
-        <div className="project-grid">{projects.map((project) => (
-          <article className="project-card" key={project.name}>
-            <div className="project-top"><span>{project.index}</span><span aria-hidden="true">↗</span></div>
-            <p className="project-eyebrow">{project.eyebrow}</p><h3>{project.name}</h3><p className="project-description">{project.description}</p><p className="project-outcome">↳ {project.outcome}</p>
-            <ul>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-          </article>
-        ))}</div>
+        <ProjectCarousel />
       </section>
 
       <section className="section experience" id="experience">
