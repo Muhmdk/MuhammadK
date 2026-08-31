@@ -47,7 +47,7 @@ export function ProjectCarousel() {
         <span>{String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
         <div><button onClick={() => goTo(Math.max(0, active - 1))} disabled={active === 0} aria-label="Previous project">←</button><button onClick={() => goTo(Math.min(projects.length - 1, active + 1))} disabled={active === projects.length - 1} aria-label="Next project">→</button></div>
       </div>
-      <div className="project-track" ref={trackRef} onScroll={updateActive} tabIndex={0} aria-label="Selected projects. Scroll horizontally to explore.">
+      <div className="project-track" ref={trackRef} onScroll={updateActive} role="region" aria-label="Selected projects. Scroll horizontally to explore.">
         {projects.map((project, index) => (
           <article className={`project-card ${active === index ? "is-active" : ""}`} key={project.name} aria-current={active === index ? "true" : undefined}>
             <div className="project-art">
