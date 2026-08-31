@@ -78,18 +78,12 @@ nav a:hover { color: var(--text); }
 .project-track::-webkit-scrollbar { display: none; }
 .project-card { flex: 0 0 min(570px, calc(100vw - 44px)); min-height: 590px; overflow: hidden; scroll-snap-align: center; border: 1px solid var(--line); border-radius: 20px; display: flex; flex-direction: column; background: var(--panel); opacity: .36; transform: scale(.9); filter: saturate(.55); transition: opacity .35s, transform .35s, filter .35s, border-color .35s, box-shadow .35s; }
 .project-card.is-active { opacity: 1; transform: scale(1); filter: saturate(1); border-color: rgba(145,185,183, .52); box-shadow: 0 0 0 1px rgba(145,185,183, .04), 0 30px 90px rgba(0, 0, 0, .42), 0 0 42px rgba(145,185,183, .05); }
-.project-art { position: relative; height: 230px; overflow: hidden; border-bottom: 1px solid var(--line); background: #0d1111; }
-.project-art::before, .project-art::after { content: ""; position: absolute; }
-.project-art b { position: absolute; z-index: 3; left: 24px; bottom: 20px; color: var(--accent); font: 11px var(--font-mono); letter-spacing: .16em; }
-.art-grid { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(145,185,183,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(145,185,183,.15) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); }
-.art-node { position: absolute; z-index: 2; width: 12px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 20px rgba(145,185,183, .45); }
-.node-one { top: 50px; left: 18%; }.node-two { top: 110px; left: 52%; }.node-three { top: 65px; right: 16%; }
-.art-airops::before { left: 19%; top: 54px; width: 64%; height: 2px; background: linear-gradient(90deg, var(--accent), transparent 45%, var(--accent)); transform: rotate(7deg); }
-.art-airops::after { width: 90px; height: 90px; right: 62px; top: 45px; border: 1px solid rgba(145,185,183,.32); border-radius: 50%; box-shadow: 0 0 0 24px rgba(145,185,183,.025), 0 0 0 48px rgba(145,185,183,.018); }
-.art-sakina::before { width: 220px; height: 118px; top: 30px; left: 50%; transform: translateX(-50%) rotate(-3deg); border: 1px solid rgba(145,185,183,.4); border-radius: 18px 18px 18px 4px; background: linear-gradient(145deg,rgba(145,185,183,.12),rgba(145,185,183,.02)); }
-.art-sakina::after { width: 150px; height: 70px; right: 42px; top: 118px; border: 1px solid rgba(232,233,228,.18); border-radius: 14px 14px 4px 14px; background: #151919; }
-.art-vision::before { width: 170px; height: 96px; left: 50%; top: 44px; transform: translateX(-50%); border: 2px solid var(--accent); box-shadow: -120px 40px 0 -1px #0d1111, -120px 40px 0 0 rgba(145,185,183,.3), 130px 30px 0 -1px #0d1111, 130px 30px 0 0 rgba(145,185,183,.3); }
-.art-vision::after { width: 270px; height: 1px; background: rgba(145,185,183,.4); left: 50%; top: 94px; transform: translateX(-50%); box-shadow: 0 26px 0 rgba(145,185,183,.18); }
+.project-art { position: relative; height: 250px; overflow: hidden; border-bottom: 1px solid var(--line); background: #0d1111; }
+.project-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(11,13,13,.55)); pointer-events: none; }
+.project-art img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .55s ease, filter .35s; }
+.project-card:not(.is-active) .project-art img { filter: brightness(.68) saturate(.55); }
+.project-card.is-active:hover .project-art img { transform: scale(1.025); }
+.project-visual-tag { position: absolute; z-index: 2; right: 14px; bottom: 12px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: rgba(255,255,255,.72); background: rgba(10,12,12,.7); backdrop-filter: blur(8px); font: 8px var(--font-mono); letter-spacing: .11em; }
 .project-body { min-height: 360px; padding: 24px; display: flex; flex-direction: column; }
 .project-top { display: flex; justify-content: space-between; color: var(--muted); font: 11px var(--font-mono); }
 .project-eyebrow { margin: 34px 0 12px; color: var(--accent); font: 10px var(--font-mono); letter-spacing: .1em; }

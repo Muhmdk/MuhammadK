@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const projects = [
-  { index: "01", name: "AirOps AI", eyebrow: "AIRLINE RECOVERY, WITHOUT THE GUESSWORK", description: "A disruption prediction and recovery platform that models network-wide impact, ranks recovery options, and keeps every controller decision traceable.", outcome: "73 passing tests + production build", tags: ["Angular", ".NET", "PostgreSQL", "Event-driven"], art: "airops" },
-  { index: "02", name: "SakinaAI", eyebrow: "LOCAL AI WITH SAFETY BUILT IN", description: "A self-hosted student wellness assistant, fine-tuned on 2,200 dialogues and gated by a 120-prompt adversarial safety suite before changes ship.", outcome: "Llama 3.1 8B, tuned + quantized locally", tags: ["QLoRA", "MLX", "Ollama", "LLM-as-judge"], art: "sakina" },
-  { index: "03", name: "Parked Vehicle Detection", eyebrow: "COMPUTER VISION IN THE REAL WORLD", description: "A modular parking occupancy system with a custom YOLOv8 model, automated dataset conversion, and live inference across images and video.", outcome: "End-to-end ML pipeline", tags: ["Python", "OpenCV", "YOLOv8", "Flask"], art: "vision" },
+  { index: "01", name: "AirOps AI", eyebrow: "AIRLINE RECOVERY, WITHOUT THE GUESSWORK", description: "A disruption prediction and recovery platform that models network-wide impact, ranks recovery options, and keeps every controller decision traceable.", outcome: "73 passing tests + production build", tags: ["Angular", ".NET", "PostgreSQL", "Event-driven"], image: "/project-airops.jpg", alt: "Conceptual AirOps AI command center showing flight paths, disruption alerts, and recovery rankings" },
+  { index: "02", name: "SakinaAI", eyebrow: "LOCAL AI WITH SAFETY BUILT IN", description: "A self-hosted student wellness assistant, fine-tuned on 2,200 dialogues and gated by a 120-prompt adversarial safety suite before changes ship.", outcome: "Llama 3.1 8B, tuned + quantized locally", tags: ["QLoRA", "MLX", "Ollama", "LLM-as-judge"], image: "/project-sakina.jpg", alt: "Conceptual SakinaAI wellness assistant with conversation, breathing, and safety cards" },
+  { index: "03", name: "Parked Vehicle Detection", eyebrow: "COMPUTER VISION IN THE REAL WORLD", description: "A modular parking occupancy system with a custom YOLOv8 model, automated dataset conversion, and live inference across images and video.", outcome: "End-to-end ML pipeline", tags: ["Python", "OpenCV", "YOLOv8", "Flask"], image: "/project-parking.jpg", alt: "Conceptual parking lot video feed with YOLO detection boxes marking empty and occupied spaces" },
 ];
 
 export function ProjectCarousel() {
@@ -50,9 +50,9 @@ export function ProjectCarousel() {
       <div className="project-track" ref={trackRef} onScroll={updateActive} tabIndex={0} aria-label="Selected projects. Scroll horizontally to explore.">
         {projects.map((project, index) => (
           <article className={`project-card ${active === index ? "is-active" : ""}`} key={project.name} aria-current={active === index ? "true" : undefined}>
-            <div className={`project-art art-${project.art}`} aria-hidden="true">
-              <span className="art-grid" /><span className="art-node node-one" /><span className="art-node node-two" /><span className="art-node node-three" />
-              <b>{project.art === "airops" ? "OPS / RECOVERY" : project.art === "sakina" ? "SAFE / LOCAL" : "VISION / LIVE"}</b>
+            <div className="project-art">
+              <img src={project.image} alt={project.alt} width="1792" height="1024" loading={index === 1 ? "eager" : "lazy"} />
+              <span className="project-visual-tag">PROJECT VISUAL</span>
             </div>
             <div className="project-body">
               <div className="project-top"><span>{project.index}</span><span aria-hidden="true">↗</span></div>
