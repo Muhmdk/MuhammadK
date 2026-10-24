@@ -92,6 +92,9 @@ nav a:hover { color: var(--text); }
 .project-outcome { margin-top: auto; color: #d5d7d1; font: 11px / 1.5 var(--font-mono); }
 .project-card ul { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 0; padding: 0; }
 .project-card li { padding: 7px 9px; border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 999px; color: #b8bdb9; font: 9px var(--font-mono); }
+.project-link { margin-top: 18px; padding: 12px 14px; border: 1px solid rgba(145,185,183,.38); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--accent); background: rgba(145,185,183,.06); font: 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; transition: border-color .2s, background .2s, transform .2s; }
+.project-link:hover { border-color: var(--accent); background: rgba(145,185,183,.12); transform: translateY(-2px); }
+.project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .carousel-dots { display: flex; justify-content: center; gap: 7px; }
 .carousel-dots span { width: 18px; height: 2px; background: #343a38; transition: width .25s, background .25s; }
 .carousel-dots span.active { width: 42px; background: var(--accent); }

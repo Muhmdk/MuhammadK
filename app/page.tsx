@@ -36,7 +36,7 @@ export default function Home() {
       <div className="ticker" aria-hidden="true"><div>LLM SYSTEMS <span>✦</span> BACKEND ENGINEERING <span>✦</span> CLOUD INFRASTRUCTURE <span>✦</span> PRODUCTION MINDSET <span>✦</span></div></div>
 
       <section className="section projects" id="work">
-        <div className="section-heading"><div><span className="section-number">01 / SELECTED WORK</span><h2>Built to leave<br />the demo stage.</h2></div><p>Three projects where the hard part wasn&apos;t the idea — it was making the whole system work.</p></div>
+        <div className="section-heading"><div><span className="section-number">01 / SELECTED WORK</span><h2>Built to leave<br />the demo stage.</h2></div><p>Four projects where the hard part wasn&apos;t the idea — it was making the whole system work.</p></div>
         <ProjectCarousel />
       </section>
 

@@ -33,6 +33,8 @@ test("server-renders Muhammad Khan's portfolio", async () => {
   assert.match(html, /AirOps AI/);
   assert.match(html, /SakinaAI/);
   assert.match(html, /Parked Vehicle Detection/);
+  assert.match(html, /AgentHub/);
+  assert.match(html, /href="https:\/\/muhmdk\.github\.io\/AgentHub\/"/);
   assert.match(html, /href="\/Muhammad-Khan-Resume\.pdf"/);
   assert.match(html, /href="https:\/\/github\.com\/Muhmdk"/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site/);
