@@ -1,66 +1,226 @@
-import { ProjectCarousel } from "./ProjectCarousel";
+import type { CSSProperties } from "react";
+import { ContactForm } from "./ContactForm";
+import { MailIcon, LinkedInIcon, GitHubIcon, PinIcon } from "./icons";
+import { Reveal } from "./Reveal";
+import { Sidebar } from "./Sidebar";
+import { WorkSlider } from "./WorkSlider";
+import { education, experience, facts, focusAreas, moreProjects, otherTools, profile, projects, skills } from "./content";
 
-const skills = ["Go", "Python", "C#", "JavaScript", "Angular", "React", ".NET", "FastAPI", "AWS", "Docker", "Kubernetes", "PostgreSQL", "Redis", "TensorFlow"];
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+const meter = (level: number, index: number) => ({ "--level": `${level}%`, "--i": index }) as CSSProperties;
 
 export default function Home() {
   return (
-    <main>
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Muhammad Khan, home">MK<span>.</span></a>
-        <nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
-        <a className="nav-cta" href="mailto:Muhammadlivee@icloud.com">Let&apos;s talk <span aria-hidden="true">↗</span></a>
-      </header>
+    <>
+      <Sidebar />
+      <Reveal />
 
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <div className="status-pill"><i /> Toronto-based · open to opportunities</div>
-          <p className="kicker">AI ENGINEER / SOFTWARE ENGINEER</p>
-          <h1>I build AI that<br /><em>earns its keep.</em></h1>
-          <p className="hero-deck">I&apos;m Muhammad — a software engineer who turns ambitious AI ideas into reliable products, from LLM systems to real-time backends.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#work">See what I&apos;ve built <span>↓</span></a>
-            <a className="button button-ghost" href="/Muhammad-Khan-Resume.pdf" target="_blank">Read my resume <span>↗</span></a>
+      <main className="main">
+        <section id="home" className="section hero" data-index="01">
+          <div className="hero-grid">
+            <div className="hero-photo" data-reveal>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/portrait-grad.webp"
+                alt="Muhammad Khan in his graduation gown"
+                width="1000"
+                height="1000"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="hero-copy">
+              <p className="kicker">Software Engineer · Backend &amp; AI · Toronto</p>
+              <h1 className="hero-name" aria-label={profile.name}>
+                <span className="line" aria-hidden="true">
+                  <span>Muhammad</span>
+                </span>
+                <span className="line" aria-hidden="true">
+                  <span>Khan</span>
+                </span>
+              </h1>
+            </div>
           </div>
-        </div>
-        <figure className="hero-photo">
-          <div className="photo-frame">
-            <img src="/muhammad-khan-portrait.jpg" alt="Muhammad Khan standing beside the lagoon at the Palace of Fine Arts" width="1013" height="1800" fetchPriority="high" />
-            <span className="photo-wash" aria-hidden="true" />
+
+          <div className="focus-grid">
+            {focusAreas.map((area, index) => (
+              <div className="focus-item" data-reveal style={delay(index * 90)} key={area.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h2 className="sub-heading">{area.title}</h2>
+                <p>{area.text}</p>
+              </div>
+            ))}
           </div>
-          <figcaption><span>THE PERSON BEHIND THE SYSTEMS</span><span>SF · 2025</span></figcaption>
-          <span className="photo-note note-one">prompt caching<br /><b>−33% tokens</b></span>
-          <span className="photo-note note-two">deployments<br /><b>40% faster</b></span>
-        </figure>
-      </section>
 
-      <div className="ticker" aria-hidden="true"><div>LLM SYSTEMS <span>✦</span> BACKEND ENGINEERING <span>✦</span> CLOUD INFRASTRUCTURE <span>✦</span> PRODUCTION MINDSET <span>✦</span></div></div>
-
-      <section className="section projects" id="work">
-        <div className="section-heading"><div><span className="section-number">01 / SELECTED WORK</span><h2>Built to leave<br />the demo stage.</h2></div><p>Four projects where the hard part wasn&apos;t the idea — it was making the whole system work.</p></div>
-        <ProjectCarousel />
-      </section>
-
-      <section className="section experience" id="experience">
-        <div className="section-heading compact"><div><span className="section-number">02 / EXPERIENCE</span><h2>Where I&apos;ve<br />made an impact.</h2></div></div>
-        <article className="experience-card">
-          <div className="experience-meta"><span>DEC 2024 — JUN 2025</span><span>TORONTO / REMOTE</span></div>
-          <div className="experience-main"><div><p>Learning Mode AI</p><h3>Software Engineer Intern,<br /><em>AI &amp; Backend</em></h3></div>
-            <ul><li>Built a Go service that answers questions about video, with isolated chat threads per video.</li><li>Cut billed input tokens by roughly one third through byte-stable transcripts and prompt caching.</li><li>Designed provider-agnostic inference with Amazon Bedrock failover and tested failure modes.</li><li>Built an AWS transcription fallback that increased coverage 30% and reduced errors 25%.</li></ul>
+          <div className="hero-actions" data-reveal>
+            <a className="button button-dark" href="#work">
+              View my work
+            </a>
+            <a className="button button-accent" href={profile.resume} target="_blank" rel="noreferrer">
+              Résumé
+            </a>
           </div>
-        </article>
-      </section>
+        </section>
 
-      <section className="section about" id="about"><div className="about-grid">
-        <div className="about-statement"><span className="section-number">03 / ABOUT</span><h2>Engineer by training.<br /><em>Builder by default.</em></h2></div>
-        <div className="about-copy"><p>I&apos;m a Software Engineering graduate from Toronto Metropolitan University. I like the part of engineering where models, APIs, infrastructure, and product decisions all meet.</p><p>My sweet spot is taking something uncertain — a flaky inference path, a messy data flow, a promising prototype — and giving it a dependable shape.</p><div className="quick-facts"><span>Based in Toronto</span><span>B.Eng. Software Engineering</span><span>Graduated April 2026</span></div></div>
-      </div></section>
+        <section id="about" className="section" data-index="02">
+          <div className="two-col">
+            <div data-reveal>
+              <h2 className="display-4">Education</h2>
+              <div className="entry">
+                <span className="entry-date">{education.dates}</span>
+                <h3 className="entry-title">{education.degree}</h3>
+                <p className="entry-sub">{education.specialization}</p>
+                <p>{education.school}</p>
+                <p className="entry-muted">Courses: {education.courses}</p>
+                <a className="button button-accent button-small" href={education.certificate} target="_blank" rel="noreferrer">
+                  Degree (PDF)
+                </a>
+              </div>
+            </div>
+            <div data-reveal style={delay(90)}>
+              <h2 className="display-4">Experience</h2>
+              <div className="entry">
+                <span className="entry-date">
+                  {experience.dates} · {experience.location}
+                </span>
+                <h3 className="entry-title">{experience.company}</h3>
+                <p className="entry-sub">{experience.title}</p>
+                <ul className="entry-points">
+                  {experience.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <section className="stack-section" aria-labelledby="stack-title"><div className="stack-heading"><span className="section-number">04 / TOOLBOX</span><h2 id="stack-title">The things I reach for.</h2></div><div className="skill-cloud">{skills.map((skill, index) => <span className={index % 4 === 0 ? "accent-skill" : ""} key={skill}>{skill}</span>)}</div></section>
+        <section id="skills" className="section" data-index="03">
+          <div className="intro-split" data-reveal>
+            <p className="kicker">Introduction</p>
+            <h2 className="intro-heading">Backend and AI engineer.</h2>
+            <p className="intro-text">
+              I graduated from Toronto Metropolitan University in June 2026 with a Computer Engineering degree and a specialization in
+              Software Engineering. I build backend services, AI agents and voice AI, and I care about the parts that keep them running:
+              tests, evals, CI/CD, monitoring and safe releases.
+            </p>
+          </div>
 
-      <footer><p className="footer-kicker">HAVE A HARD PROBLEM?</p><h2>Let&apos;s make it<br /><em>work for real.</em></h2>
-        <div className="footer-links"><a href="mailto:Muhammadlivee@icloud.com">Email me <span>↗</span></a><a href="https://www.linkedin.com/in/muhmdk" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/Muhmdk" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></div>
-        <div className="footer-bottom"><span>© 2026 Muhammad Khan</span><a href="#top">Back to top ↑</a></div>
-      </footer>
-    </main>
+          <div className="two-col">
+            <div data-reveal>
+              <table className="facts">
+                <tbody>
+                  {facts.map((fact) => (
+                    <tr key={fact.label}>
+                      <th scope="row">{fact.label}</th>
+                      <td>
+                        {fact.href ? (
+                          <a href={fact.href} target={fact.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+                            {fact.value}
+                          </a>
+                        ) : (
+                          fact.value
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div data-reveal style={delay(90)}>
+              <ul className="skill-list">
+                {skills.map((skill, index) => (
+                  <li key={skill.name} style={meter(skill.level, index)}>
+                    <div className="skill-head">
+                      <span>{skill.name}</span>
+                      <span>{`${skill.level}%`}</span>
+                    </div>
+                    <div className="skill-track" aria-hidden="true">
+                      <div className="skill-fill" />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="skill-more">{`Also: ${otherTools.join(", ")}`}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="section" data-index="04">
+          <div className="work-head" data-reveal>
+            <div>
+              <p className="kicker">Selected projects</p>
+              <h2 className="display-1">Work</h2>
+            </div>
+            <div>
+              <p>Four projects from the last two years: AI agents, voice AI, live captions and a fine-tuned model.</p>
+              <a className="button button-dark button-block" href={profile.github} target="_blank" rel="noreferrer">
+                All repositories
+              </a>
+            </div>
+          </div>
+          <div data-reveal>
+            <WorkSlider projects={projects} />
+          </div>
+          <div className="more-work" data-reveal>
+            <h3 className="more-work-title">More on GitHub</h3>
+            <ul>
+              {moreProjects.map((project) => (
+                <li key={project.name}>
+                  <a href={project.href} target="_blank" rel="noreferrer">
+                    {project.name} <span aria-hidden="true">↗</span>
+                  </a>
+                  <span>{project.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="contact" className="section" data-index="05">
+          <div className="intro" data-reveal>
+            <p className="kicker">Get in touch</p>
+            <h2 className="display-1">Contact</h2>
+            <p>Open to new roles. Email is the quickest way to reach me.</p>
+          </div>
+
+          <div className="contact-grid">
+            <ul className="contact-list" data-reveal>
+              <li>
+                <MailIcon />
+                <strong>Email</strong>
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              </li>
+              <li>
+                <LinkedInIcon />
+                <strong>LinkedIn</strong>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  linkedin.com/in/muhmdk
+                </a>
+              </li>
+              <li>
+                <GitHubIcon />
+                <strong>GitHub</strong>
+                <a href={profile.github} target="_blank" rel="noreferrer">
+                  github.com/Muhmdk
+                </a>
+              </li>
+              <li>
+                <PinIcon />
+                <strong>Location</strong>
+                <span>{profile.location}</span>
+              </li>
+            </ul>
+            <div data-reveal style={delay(90)}>
+              <h3 className="contact-lead">Have a role, a project or a question? Send me a note.</h3>
+              <ContactForm email={profile.email} />
+            </div>
+          </div>
+        </section>
+
+        <footer className="footer">
+          <p>© 2026 Muhammad Khan</p>
+        </footer>
+      </main>
+    </>
   );
 }
