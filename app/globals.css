@@ -990,15 +990,24 @@ a {
 }
 
 @media (max-width: 991px) {
+  /* Closed: off screen and hidden once the slide-out ends, so its links can't take focus (works before JS loads too). */
   .sidebar {
     width: min(300px, 84vw);
+    visibility: hidden;
     transform: translate3d(-100%, 0, 0);
-    transition: transform 0.3s ease-out, box-shadow 0.3s;
+    transition: transform 0.3s ease-out, box-shadow 0.3s, visibility 0s linear 0.3s;
   }
 
   .sidebar.is-open {
+    visibility: visible;
     transform: translate3d(0, 0, 0);
     box-shadow: 0 0 48px rgba(0, 0, 0, 0.14);
+    transition: transform 0.3s ease-out, box-shadow 0.3s, visibility 0s;
+  }
+
+  /* Sections get tabindex="-1" only so the mobile menu can move focus to them. */
+  .section[tabindex="-1"]:focus {
+    outline: none;
   }
 
   .menu-button {

@@ -154,6 +154,19 @@ test("serves a one-page résumé PDF", async () => {
   assert.deepEqual(counts, [1], "résumé should be exactly one page");
 });
 
+test("keeps the desktop sidebar focusable and hides the closed mobile menu", async () => {
+  const page = await html();
+  const sidebar = page.match(/<header[^>]*id="site-sidebar"[^>]*>/)?.[0] ?? "";
+  assert.ok(sidebar, "missing sidebar");
+  // Server HTML has no viewport, so it must not make the sidebar inert (desktop shows it all the time).
+  assert.doesNotMatch(sidebar, /\binert\b|aria-hidden/);
+  assert.match(page, /<button type="button" class="menu-button" aria-expanded="false" aria-controls="site-sidebar" aria-label="Open menu">/);
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const mobile = css.slice(css.indexOf("@media (max-width: 991px)"));
+  assert.match(mobile, /\.sidebar \{[^}]*visibility: hidden;/);
+  assert.match(mobile, /\.sidebar\.is-open \{[^}]*visibility: visible;/);
+});
+
 test("links to résumé, GitHub, LinkedIn and email", async () => {
   const page = await html();
   assert.match(page, /href="\/Muhammad-Khan-Resume\.pdf"/);

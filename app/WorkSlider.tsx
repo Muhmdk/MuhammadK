@@ -16,7 +16,8 @@ export function WorkSlider({ projects }: { projects: Project[] }) {
     const track = trackRef.current;
     const card = cards()[index];
     if (!track || !card) return;
-    track.scrollTo({ left: card.offsetLeft - inset(track), behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left: card.offsetLeft - inset(track), behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   const onScroll = () => {
