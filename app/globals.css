@@ -442,6 +442,12 @@ a {
   margin-top: 0.6rem;
 }
 
+.entry-title + .entry-sub {
+  margin-top: -0.3rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .entry-muted {
   color: var(--muted);
   font-size: 0.9rem;
@@ -476,6 +482,7 @@ a {
 
 .facts td {
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .facts a:hover,

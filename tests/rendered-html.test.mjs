@@ -53,14 +53,15 @@ test("renders every section the sidebar links to", async () => {
 
 test("lists education and experience", async () => {
   const page = await html();
-  assert.match(page, /Bachelor of Engineering \(Honours\), Computer Engineering/);
-  assert.match(page, /B\.Eng\. \(Honours\), Computer Engineering/);
+  assert.match(page, /<h3 class="entry-title">Bachelor of Engineering \(Honours\), Computer Engineering<\/h3><p class="entry-sub">Specialization in Software Engineering<\/p>/);
+  assert.match(page, /B\.Eng\. \(Hons\) Computer Engineering, Software Engineering specialization/);
   assert.match(page, /Graduated June 2026/);
-  assert.match(page, /I graduated in Computer Engineering from Toronto Metropolitan University in June 2026\./);
+  assert.match(page, /I graduated from Toronto Metropolitan University in June 2026 with a Computer Engineering degree and a specialization in\s+Software Engineering\./);
   assert.match(page, /Toronto Metropolitan University/);
   assert.match(page, /Learning Mode AI/);
   assert.match(page, /Dec 2024 – Jun 2025/);
-  assert.doesNotMatch(page, /Software Engineering|April 2026/);
+  // The degree is Computer Engineering; Software Engineering is only the specialization.
+  assert.doesNotMatch(page, /(?:Engineering|B\.Eng\.?|degree) in Software Engineering|Engineering, Software Engineering(?! specialization)|April 2026/);
 });
 
 test("links the degree certificate as a PDF", async () => {
