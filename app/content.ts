@@ -19,24 +19,29 @@ export const navItems = [
 export const focusAreas = [
   {
     title: "Backend services",
-    text: "APIs and services in Go, C# and Python, backed by PostgreSQL, Redis and message queues.",
+    text: "APIs and services in Python, Go and C#, with FastAPI, ASP.NET Core, PostgreSQL and Redis.",
   },
   {
-    title: "AI features",
-    text: "LLM features that hold up in use: prompt caching, provider failover and safety tests before release.",
+    title: "AI agents and voice AI",
+    text: "Agents that cite their sources and stay inside their tool and token budgets, and voice AI on self-hosted models.",
   },
   {
-    title: "Shipping safely",
-    text: "CI/CD, canary releases, tracing and alerts, so changes go out often and roll back cleanly.",
+    title: "Reliability",
+    text: "Tests and eval gates, canary releases with automatic rollback, provider failover and tracing.",
   },
 ];
 
 export const experience = {
   dates: "Dec 2024 – Jun 2025",
+  location: "Remote, Toronto",
   company: "Learning Mode AI",
-  title: "Software Engineer Intern, AI & Backend",
-  summary:
-    "Built the Go service that answers questions about a video, with each video's chat kept in its own thread. Cut billed input tokens by about a third with prompt caching, added Amazon Bedrock failover, built an AWS Transcribe fallback that raised transcription coverage 30%, and set up Docker and GitHub Actions deploys that made releases 40% faster.",
+  title: "Software Engineer Intern, AI and Backend",
+  points: [
+    "Built the Go backend for AI video Q&A, keeping each video's conversation in its own context.",
+    "Cut LLM input-token spend about 33% by restructuring prompts for cache reuse, and added multi-provider failover on Amazon Bedrock.",
+    "Raised transcription coverage 30% and cut errors 25% with a fault-tolerant AWS transcription pipeline.",
+    "Made releases 40% faster with containerized CI/CD to AWS using GitHub Actions.",
+  ],
 };
 
 export const education = {
@@ -44,7 +49,7 @@ export const education = {
   degree: "Bachelor of Engineering (Honours), Computer Engineering",
   specialization: "Specialization in Software Engineering",
   school: "Toronto Metropolitan University",
-  courses: "Machine Learning, Distributed Systems, Algorithms, Databases, Software Architecture",
+  courses: "Intelligent Systems, Database Systems, Algorithms and Data Structures, Operating Systems, Software Testing and QA",
   certificate: "/Muhammad-Khan-Degree.pdf",
 };
 
@@ -61,36 +66,43 @@ export const facts = [
 // Skill bars in the Skills section. `level` is a percentage (0–100); edit freely.
 export const skills = [
   { name: "Python", level: 90 },
-  { name: "C# / .NET", level: 85 },
-  { name: "AI & LLM integration", level: 85 },
+  { name: "AI agents & RAG", level: 85 },
   { name: "SQL & PostgreSQL", level: 82 },
   { name: "TypeScript & JavaScript", level: 80 },
+  { name: "C# / .NET", level: 80 },
   { name: "Cloud & DevOps (AWS, Docker, CI/CD)", level: 80 },
   { name: "Go", level: 78 },
   { name: "Java", level: 72 },
 ];
 
 // Shown as one plain line under the skill bars.
-export const otherTools = ["React", "Angular", "FastAPI", "Redis", "RabbitMQ", "Kubernetes", "Terraform", "OpenTelemetry", "YOLOv8"];
+export const otherTools = ["FastAPI", "LangGraph", "Pipecat", "Redis", "React", "Kubernetes", "Terraform"];
 
 export type Project = {
   name: string;
   kind: string;
   year: string;
   description: string;
+  points: string[];
   stack: string[];
   image?: { src: string; alt: string };
   links: { label: string; href: string }[];
+  note?: string;
 };
 
+// The four projects on the résumé, in the résumé's order.
 export const projects: Project[] = [
   {
     name: "AgentHub",
-    kind: "AI agent operations",
+    kind: "AI agent releases",
     year: "2026",
-    description:
-      "A local-first control plane for AI agents: evaluation gates, policy checks, canary releases, tracing and automatic rollback.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "OpenTelemetry", "Terraform"],
+    description: "A platform to test AI agents and release them safely.",
+    points: [
+      "5% canary releases with automatic rollback, covered by 366 tests.",
+      "A RAG agent that cites its sources and declines when the evidence is thin.",
+      "Releases gated on groundedness, tool-accuracy and data-leak evals, with human sign-off for production.",
+    ],
+    stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL"],
     image: { src: "/work-agenthub.jpg", alt: "AgentHub progressive delivery screen with canary controls" },
     links: [
       { label: "Walkthrough", href: "https://muhmdk.github.io/AgentHub/" },
@@ -98,49 +110,64 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "ElderTech",
+    kind: "Voice AI",
+    year: "2026",
+    description: "Voice AI tech support for elders: it walks them through phone, TV and Wi-Fi fixes.",
+    points: [
+      "Runs on self-hosted speech and language models, so calls have no per-call AI cost.",
+      "Scam guardrails: it never asks for money, gift cards, passwords or codes, even when pushed.",
+      "Signed Twilio webhooks, short-lived tokens and a keypad fallback when speech isn't clear.",
+    ],
+    stack: ["Python", "Pipecat", "FastAPI", "Twilio"],
+    links: [],
+    note: "Private repository",
+  },
+  {
     name: "Tadabbur",
     kind: "Live captions",
     year: "2026",
-    description:
-      "Live English captions for the Arabic part of a Friday khutbah, streamed to the projector and to phones in the room.",
-    stack: ["FastAPI", "Next.js", "Redis", "WebSockets", "Speechmatics"],
+    description: "Live English captions for Arabic sermons, on the projector and on phones in the room.",
+    points: [
+      "Matches quoted verses against all 6,236 in the Quran and shows a published translation, not a machine guess.",
+      "A review tool lets volunteers fix translations before prayers; live captions show their edits.",
+      "Fails over across 3 translation services when one is slow or down.",
+    ],
+    stack: ["Python", "FastAPI", "Redis", "React", "TypeScript"],
     image: { src: "/work-tadabbur.jpg", alt: "Tadabbur projector view showing an Arabic line and its English translation" },
     links: [{ label: "Code", href: "https://github.com/Muhmdk/Tadabbur" }],
-  },
-  {
-    name: "AirOps AI",
-    kind: "Airline operations",
-    year: "2026",
-    description:
-      "An airline disruption and recovery platform. Shows how one delay spreads across flights, crews and passengers, then ranks recovery plans.",
-    stack: ["C#", "ASP.NET Core", "Angular", "PostgreSQL", "SignalR"],
-    links: [{ label: "Code", href: "https://github.com/Muhmdk/AirOps-AI" }],
   },
   {
     name: "SakinaAI",
     kind: "Student wellness",
     year: "2025–26",
     description:
-      "A wellness app for students with journaling and a self-hosted AI chat, built by a team of four as six ASP.NET Core services.",
-    stack: ["C#", "ASP.NET Core", "PostgreSQL", "Llama 3.1", "React Native"],
+      "A mental wellness app for students, built by a team of four. My part was the model and the API that serves it.",
+    points: [
+      "Curated 6.9K training dialogues from 22K in 3 public datasets, removing unsafe replies and duplicates.",
+      "Fine-tuned Llama 3.1 8B with QLoRA, then quantized it to run on a low-cost self-hosted model.",
+      "Built the ASP.NET Core API between app and model, with API keys, rate limits and 33 xUnit tests.",
+    ],
+    stack: ["Python", "Llama 3.1", "QLoRA", "ASP.NET Core"],
     links: [{ label: "Code", href: "https://github.com/Verifiedz/AI-Wellness-Platform" }],
+  },
+];
+
+// Older projects, listed quietly under the featured work.
+export const moreProjects = [
+  {
+    name: "AirOps AI",
+    text: "Rule-based airline disruption simulator with an ASP.NET Core API and an Angular console.",
+    href: "https://github.com/Muhmdk/AirOps-AI",
   },
   {
     name: "Air Traffic Control",
-    kind: "Distributed systems",
-    year: "2026",
-    description:
-      "A group project simulating Toronto Pearson air traffic: seven Python services passing events over RabbitMQ, with a live map dashboard.",
-    stack: ["Python", "RabbitMQ", "Redis", "PostgreSQL", "Docker"],
-    links: [{ label: "Code", href: "https://github.com/Muhmdk/Air-Traffic-Control" }],
+    text: "Course project in a team of four: Toronto Pearson air traffic simulated across Python services.",
+    href: "https://github.com/Muhmdk/Air-Traffic-Control",
   },
   {
     name: "Parking Spot Detector",
-    kind: "Computer vision",
-    year: "2025",
-    description:
-      "Marks parking spots as empty or occupied with a YOLOv8 model trained on PKLot, on single images or live video.",
-    stack: ["Python", "YOLOv8", "OpenCV"],
-    links: [{ label: "Code", href: "https://github.com/Muhmdk/Parking-Spot-Detector" }],
+    text: "YOLOv8 and OpenCV tool that marks parking spots as free or occupied.",
+    href: "https://github.com/Muhmdk/Parking-Spot-Detector",
   },
 ];

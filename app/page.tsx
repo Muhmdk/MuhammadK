@@ -4,7 +4,7 @@ import { MailIcon, LinkedInIcon, GitHubIcon, PinIcon } from "./icons";
 import { Reveal } from "./Reveal";
 import { Sidebar } from "./Sidebar";
 import { WorkSlider } from "./WorkSlider";
-import { education, experience, facts, focusAreas, otherTools, profile, projects, skills } from "./content";
+import { education, experience, facts, focusAreas, moreProjects, otherTools, profile, projects, skills } from "./content";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 const meter = (level: number, index: number) => ({ "--level": `${level}%`, "--i": index }) as CSSProperties;
@@ -79,11 +79,16 @@ export default function Home() {
             <div data-reveal style={delay(90)}>
               <h2 className="display-4">Experience</h2>
               <div className="entry">
-                <span className="entry-date">{experience.dates}</span>
-                <h3 className="entry-title">
-                  {experience.company} – {experience.title}
-                </h3>
-                <p>{experience.summary}</p>
+                <span className="entry-date">
+                  {experience.dates} · {experience.location}
+                </span>
+                <h3 className="entry-title">{experience.company}</h3>
+                <p className="entry-sub">{experience.title}</p>
+                <ul className="entry-points">
+                  {experience.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -95,8 +100,8 @@ export default function Home() {
             <h2 className="intro-heading">Backend and AI engineer.</h2>
             <p className="intro-text">
               I graduated from Toronto Metropolitan University in June 2026 with a Computer Engineering degree and a specialization in
-              Software Engineering. I build backend services and AI features, and I care about the parts that keep them running: tests,
-              CI/CD, monitoring and safe releases.
+              Software Engineering. I build backend services, AI agents and voice AI, and I care about the parts that keep them running:
+              tests, evals, CI/CD, monitoring and safe releases.
             </p>
           </div>
 
@@ -147,7 +152,7 @@ export default function Home() {
               <h2 className="display-1">Work</h2>
             </div>
             <div>
-              <p>Things I&apos;ve built over the last two years. Each one links to its code.</p>
+              <p>Four projects from the last two years: AI agents, voice AI, live captions and a fine-tuned model.</p>
               <a className="button button-dark button-block" href={profile.github} target="_blank" rel="noreferrer">
                 All repositories
               </a>
@@ -155,6 +160,19 @@ export default function Home() {
           </div>
           <div data-reveal>
             <WorkSlider projects={projects} />
+          </div>
+          <div className="more-work" data-reveal>
+            <h3 className="more-work-title">More on GitHub</h3>
+            <ul>
+              {moreProjects.map((project) => (
+                <li key={project.name}>
+                  <a href={project.href} target="_blank" rel="noreferrer">
+                    {project.name} <span aria-hidden="true">↗</span>
+                  </a>
+                  <span>{project.text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

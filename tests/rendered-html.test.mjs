@@ -61,6 +61,11 @@ test("lists education and experience", async () => {
   assert.match(page, /Toronto Metropolitan University/);
   assert.match(page, /Learning Mode AI/);
   assert.match(page, /Dec 2024 – Jun 2025/);
+  assert.match(page, /<p class="entry-sub">Software Engineer Intern, AI and Backend<\/p>/);
+  const points = page.match(/<ul class="entry-points">(.*?)<\/ul>/)?.[1] ?? "";
+  assert.equal(points.match(/<li>/g)?.length, 4, "experience should have 4 bullets");
+  assert.match(points, /Go backend for AI video Q&amp;A/);
+  assert.match(points, /about 33%/);
   // The degree is Computer Engineering; Software Engineering is only the specialization.
   assert.doesNotMatch(page, /(?:Engineering|B\.Eng\.?|degree) in Software Engineering|Engineering, Software Engineering(?! specialization)|April 2026/);
 });
@@ -88,21 +93,45 @@ test("opens the skills section with a split intro and red skill meters", async (
   assert.match(skills, /Python/);
 });
 
-test("shows each project with a link to its code", async () => {
+test("features the résumé's four projects in order", async () => {
   const page = await html();
-  const projects = {
-    AgentHub: "https://github.com/Muhmdk/AgentHub",
-    Tadabbur: "https://github.com/Muhmdk/Tadabbur",
-    "AirOps AI": "https://github.com/Muhmdk/AirOps-AI",
-    SakinaAI: "https://github.com/Verifiedz/AI-Wellness-Platform",
-    "Air Traffic Control": "https://github.com/Muhmdk/Air-Traffic-Control",
-    "Parking Spot Detector": "https://github.com/Muhmdk/Parking-Spot-Detector",
-  };
-  for (const [name, href] of Object.entries(projects)) {
-    assert.match(page, new RegExp(`<h3>${name}</h3>`), `missing project ${name}`);
-    assert.ok(page.includes(`href="${href}"`), `missing code link for ${name}`);
+  const work = page.slice(page.indexOf('<section id="work"'), page.indexOf('<section id="contact"'));
+  const track = work.slice(work.indexOf('<ul class="work-track"'), work.indexOf('<div class="work-controls"'));
+  const cards = track.split('<li class="work-card">').slice(1);
+  const names = cards.map((body) => body.match(/<h3>([^<]+)<\/h3>/)?.[1]);
+  assert.deepEqual(names, ["AgentHub", "ElderTech", "Tadabbur", "SakinaAI"]);
+  for (const body of cards) {
+    assert.equal(body.match(/<ul class="work-points">(.*?)<\/ul>/)?.[1].match(/<li>/g)?.length, 3);
   }
-  assert.ok(page.includes('href="https://muhmdk.github.io/AgentHub/"'));
+
+  const card = (name) => cards.find((body) => body.includes(`<h3>${name}</h3>`)) ?? "";
+  assert.ok(card("AgentHub").includes('href="https://muhmdk.github.io/AgentHub/"'));
+  assert.ok(card("AgentHub").includes('href="https://github.com/Muhmdk/AgentHub"'));
+  assert.ok(card("Tadabbur").includes('href="https://github.com/Muhmdk/Tadabbur"'));
+  assert.ok(card("SakinaAI").includes('href="https://github.com/Verifiedz/AI-Wellness-Platform"'));
+  assert.match(card("SakinaAI"), /team of four/);
+  assert.match(card("SakinaAI"), /ASP\.NET Core API/);
+  assert.match(card("ElderTech"), /Voice AI tech support for elders/);
+  assert.match(card("ElderTech"), /Python · Pipecat · FastAPI · Twilio/);
+  // ElderTech's repository is private, so the card must not link to it.
+  assert.doesNotMatch(card("ElderTech"), /href="https:\/\/github\.com\/Muhmdk\/ElderTech/);
+  assert.match(card("ElderTech"), /Private repository/);
+});
+
+test("lists older projects quietly under the featured work", async () => {
+  const page = await html();
+  const more = page.match(/<div class="more-work"[^>]*>(.*?)<\/div>/)?.[1] ?? "";
+  assert.match(more, /More on GitHub/);
+  for (const href of [
+    "https://github.com/Muhmdk/AirOps-AI",
+    "https://github.com/Muhmdk/Air-Traffic-Control",
+    "https://github.com/Muhmdk/Parking-Spot-Detector",
+  ]) {
+    assert.ok(more.includes(`href="${href}"`), `missing ${href}`);
+  }
+  for (const name of ["AirOps AI", "Air Traffic Control", "Parking Spot Detector"]) {
+    assert.doesNotMatch(page, new RegExp(`<h3>${name}</h3>`), `${name} should not be a featured card`);
+  }
 });
 
 test("serves a one-page résumé PDF", async () => {

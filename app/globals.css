@@ -453,6 +453,23 @@ a {
   font-size: 0.9rem;
 }
 
+.entry-points,
+.work-points {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.entry-points li + li,
+.work-points li + li {
+  margin-top: 0.35rem;
+}
+
+.entry-points li::marker,
+.work-points li::marker {
+  color: var(--accent);
+}
+
 /* ---------- Skills ---------- */
 
 .facts {
@@ -665,6 +682,11 @@ a {
   letter-spacing: -0.01em;
 }
 
+.work-points {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
 .work-stack {
   margin-top: 0.6rem;
   color: var(--muted);
@@ -686,6 +708,54 @@ a {
 
 .work-links a:hover {
   color: var(--accent);
+}
+
+.work-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.more-work {
+  max-width: 880px;
+  margin: clamp(48px, 6vw, 72px) auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.more-work-title {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.more-work ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-work li {
+  display: grid;
+  gap: 2px 24px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.more-work a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.more-work a:hover {
+  color: var(--accent);
+}
+
+.more-work li span:last-child {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .work-controls {
@@ -895,6 +965,11 @@ a {
   .work-track {
     grid-auto-columns: calc((100% - 24px) / 2);
     gap: 24px;
+  }
+
+  .more-work li {
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: baseline;
   }
 }
 

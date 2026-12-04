@@ -63,6 +63,11 @@ export function WorkSlider({ projects }: { projects: Project[] }) {
             </div>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
+            <ul className="work-points">
+              {project.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
             <p className="work-stack">{project.stack.join(" · ")}</p>
             <div className="work-links">
               {project.links.map((link) => (
@@ -70,6 +75,7 @@ export function WorkSlider({ projects }: { projects: Project[] }) {
                   {link.label} <span aria-hidden="true">↗</span>
                 </a>
               ))}
+              {project.note ? <span className="work-note">{project.note}</span> : null}
             </div>
           </li>
         ))}
