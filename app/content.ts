@@ -123,6 +123,7 @@ export const projects: Project[] = [
       "Signed Twilio webhooks, short-lived tokens and a keypad fallback when speech isn't clear.",
     ],
     stack: ["Python", "Pipecat", "FastAPI", "Twilio"],
+    image: { src: "/eldertech-cover.webp", alt: "Illustration of an older man on a landline phone" },
     links: [],
     note: "Private repository",
   },

@@ -157,6 +157,8 @@ test("features the résumé's four projects in order", async () => {
   // ElderTech's repository is private, so the card must not link to it.
   assert.doesNotMatch(card("ElderTech"), /href="https:\/\/github\.com\/Muhmdk\/ElderTech/);
   assert.match(card("ElderTech"), /Private repository/);
+  assert.match(card("ElderTech"), /<img src="\/eldertech-cover\.webp" alt="Illustration of an older man on a landline phone"/);
+  assert.doesNotMatch(card("ElderTech"), /class="type-cover"/);
 });
 
 test("lists older projects quietly under the featured work", async () => {
