@@ -21,8 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     icons: { icon: "/favicon.svg" },
-    openGraph: { title, description, type: "website", images: [{ url: "/og-v3.png", width: 1200, height: 630, alt: "Muhammad Khan, Software Engineer" }] },
-    twitter: { card: "summary_large_image", title, description, images: ["/og-v3.png"] },
+    openGraph: { title, description, type: "website", images: [{ url: "/og-v4.png", width: 1200, height: 630, alt: "Muhammad Khan, Software Engineer" }] },
+    twitter: { card: "summary_large_image", title, description, images: ["/og-v4.png"] },
   };
 }
 

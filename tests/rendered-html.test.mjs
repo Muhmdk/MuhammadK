@@ -36,10 +36,10 @@ function html() {
 test("server-renders the page with metadata", async () => {
   const page = await html();
   assert.match(page, /<title>Muhammad Khan — Software Engineer<\/title>/i);
-  assert.match(page, /<meta property="og:image" content="[^"]*\/og-v3\.png"/);
+  assert.match(page, /<meta property="og:image" content="[^"]*\/og-v4\.png"/);
   assert.match(page, /<link rel="icon" href="\/favicon\.svg"/);
   assert.match(page, /<h1 class="hero-name" aria-label="Muhammad Khan">/);
-  assert.match(page, /src="\/muhammad-khan-circle\.jpg"/);
+  assert.match(page, /src="\/portrait-grad\.webp"/);
   assert.doesNotMatch(page, /Your site is taking shape|Building your site/);
 });
 

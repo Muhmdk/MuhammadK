@@ -21,10 +21,10 @@ export default function Home() {
             <div className="hero-photo" data-reveal>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/muhammad-khan-circle.jpg"
-                alt="Muhammad Khan by the lagoon at the Palace of Fine Arts, San Francisco"
-                width="720"
-                height="720"
+                src="/portrait-grad.webp"
+                alt="Muhammad Khan in his graduation gown"
+                width="1000"
+                height="1000"
                 fetchPriority="high"
               />
             </div>
