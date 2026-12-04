@@ -57,14 +57,20 @@ export const facts = [
   { label: "LinkedIn", value: "linkedin.com/in/muhmdk", href: profile.linkedin },
 ];
 
-export const toolbox = [
-  { group: "Languages", items: ["C#", "Python", "Go", "TypeScript", "SQL", "Java", "C"] },
-  { group: "Backend", items: ["ASP.NET Core", "FastAPI", "REST", "SignalR", "WebSockets", "gRPC"] },
-  { group: "Data", items: ["PostgreSQL", "Redis", "MySQL", "RabbitMQ"] },
-  { group: "Cloud", items: ["AWS", "Azure", "Docker", "Kubernetes", "Helm", "Terraform"] },
-  { group: "Reliability", items: ["GitHub Actions", "OpenTelemetry", "Prometheus", "Grafana", "k6"] },
-  { group: "AI / ML", items: ["Amazon Bedrock", "Llama 3.1", "QLoRA", "YOLOv8", "OpenCV"] },
+// Skill bars in the Skills section. `level` is a percentage (0–100); edit freely.
+export const skills = [
+  { name: "Python", level: 90 },
+  { name: "C# / .NET", level: 85 },
+  { name: "AI & LLM integration", level: 85 },
+  { name: "SQL & PostgreSQL", level: 82 },
+  { name: "TypeScript & JavaScript", level: 80 },
+  { name: "Cloud & DevOps (AWS, Docker, CI/CD)", level: 80 },
+  { name: "Go", level: 78 },
+  { name: "Java", level: 72 },
 ];
+
+// Shown as one plain line under the skill bars.
+export const otherTools = ["React", "Angular", "FastAPI", "Redis", "RabbitMQ", "Kubernetes", "Terraform", "OpenTelemetry", "YOLOv8"];
 
 export type Project = {
   name: string;

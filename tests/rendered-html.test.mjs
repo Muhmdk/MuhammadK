@@ -71,6 +71,21 @@ test("links the degree certificate as a PDF", async () => {
   assert.ok(pdf.length < 1.5 * 1024 * 1024, "degree PDF should stay under 1.5 MB");
 });
 
+test("opens the skills section with a split intro and red skill meters", async () => {
+  const page = await html();
+  const skills = page.slice(page.indexOf('<section id="skills"'), page.indexOf('<section id="work"'));
+  assert.match(skills, /<div class="intro-split" data-reveal="true"><p class="kicker">Introduction<\/p><h2 class="intro-heading">/);
+  assert.match(skills, /<h2 class="intro-heading">Backend and AI engineer\.<\/h2>/);
+  const bars = [...skills.matchAll(/<li style="--level:(\d+)%;--i:\d+"><div class="skill-head"><span>([^<]+)<\/span><span>(\d+)%<\/span>/g)];
+  assert.ok(bars.length >= 6 && bars.length <= 8, `expected 6–8 skill bars, got ${bars.length}`);
+  for (const [, width, name, label] of bars) {
+    assert.equal(width, label, `bar width and label differ for ${name}`);
+    assert.ok(Number(width) > 0 && Number(width) <= 100);
+  }
+  assert.equal(skills.match(/class="skill-fill"/g)?.length, bars.length);
+  assert.match(skills, /Python/);
+});
+
 test("shows each project with a link to its code", async () => {
   const page = await html();
   const projects = {

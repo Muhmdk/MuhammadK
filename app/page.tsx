@@ -4,9 +4,10 @@ import { MailIcon, LinkedInIcon, GitHubIcon, PinIcon } from "./icons";
 import { Reveal } from "./Reveal";
 import { Sidebar } from "./Sidebar";
 import { WorkSlider } from "./WorkSlider";
-import { education, experience, facts, focusAreas, profile, projects, toolbox } from "./content";
+import { education, experience, facts, focusAreas, otherTools, profile, projects, skills } from "./content";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+const meter = (level: number, index: number) => ({ "--level": `${level}%`, "--i": index }) as CSSProperties;
 
 export default function Home() {
   return (
@@ -88,10 +89,10 @@ export default function Home() {
         </section>
 
         <section id="skills" className="section" data-index="03">
-          <div className="intro" data-reveal>
+          <div className="intro-split" data-reveal>
             <p className="kicker">Introduction</p>
-            <h2 className="display-1">Backend and AI engineer.</h2>
-            <p>
+            <h2 className="intro-heading">Backend and AI engineer.</h2>
+            <p className="intro-text">
               I graduated in Computer Engineering from Toronto Metropolitan University in June 2026. I build backend services and AI
               features, and I care about the parts that keep them running: tests, CI/CD, monitoring and safe releases.
             </p>
@@ -119,18 +120,20 @@ export default function Home() {
               </table>
             </div>
             <div data-reveal style={delay(90)}>
-              <ul className="toolbox">
-                {toolbox.map((row) => (
-                  <li key={row.group}>
-                    <div className="toolbox-head">
-                      <span>{row.group}</span>
-                      <span>{String(row.items.length).padStart(2, "0")}</span>
+              <ul className="skill-list">
+                {skills.map((skill, index) => (
+                  <li key={skill.name} style={meter(skill.level, index)}>
+                    <div className="skill-head">
+                      <span>{skill.name}</span>
+                      <span>{`${skill.level}%`}</span>
                     </div>
-                    <div className="toolbox-line" aria-hidden="true" />
-                    <p>{row.items.join(", ")}</p>
+                    <div className="skill-track" aria-hidden="true">
+                      <div className="skill-fill" />
+                    </div>
                   </li>
                 ))}
               </ul>
+              <p className="skill-more">{`Also: ${otherTools.join(", ")}`}</p>
             </div>
           </div>
         </section>
