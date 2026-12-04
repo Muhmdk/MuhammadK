@@ -1,0 +1,58 @@
+name: Preview portfolio on Cloudflare
+
+# Uploads a preview version of the Worker for every branch except main.
+# `wrangler versions upload` does not change what production serves; each
+# branch gets a stable URL: https://<branch>-muhammad-khan-portfolio.<subdomain>.workers.dev
+
+on:
+  push:
+    branches-ignore:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-preview-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Build, test, and upload preview
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build and test
+        run: npm test
+
+      - name: Name the preview after the branch
+        id: alias
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          alias=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -e 's/[^a-z0-9-]/-/g' -e 's/^-*//' | cut -c1-30 | sed -e 's/-*$//')
+          echo "name=${alias:-preview}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload preview version (production is not changed)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: versions upload --config dist/server/wrangler.json --preview-alias ${{ steps.alias.outputs.name }}
