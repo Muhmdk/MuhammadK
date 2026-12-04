@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render() {
@@ -52,10 +53,22 @@ test("renders every section the sidebar links to", async () => {
 
 test("lists education and experience", async () => {
   const page = await html();
-  assert.match(page, /Bachelor of Engineering, Software Engineering/);
+  assert.match(page, /Bachelor of Engineering \(Honours\), Computer Engineering/);
+  assert.match(page, /B\.Eng\. \(Honours\), Computer Engineering/);
+  assert.match(page, /Graduated June 2026/);
+  assert.match(page, /I graduated in Computer Engineering from Toronto Metropolitan University in June 2026\./);
   assert.match(page, /Toronto Metropolitan University/);
   assert.match(page, /Learning Mode AI/);
   assert.match(page, /Dec 2024 – Jun 2025/);
+  assert.doesNotMatch(page, /Software Engineering|April 2026/);
+});
+
+test("links the degree certificate as a PDF", async () => {
+  const page = await html();
+  assert.match(page, /<a class="button button-accent button-small" href="\/Muhammad-Khan-Degree\.pdf" target="_blank" rel="noreferrer">Degree \(PDF\)<\/a>/);
+  const pdf = await readFile(new URL("../public/Muhammad-Khan-Degree.pdf", import.meta.url));
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  assert.ok(pdf.length < 1.5 * 1024 * 1024, "degree PDF should stay under 1.5 MB");
 });
 
 test("shows each project with a link to its code", async () => {

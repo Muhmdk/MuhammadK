@@ -69,8 +69,8 @@ export default function Home() {
                 <h3 className="entry-title">{education.degree}</h3>
                 <p>{education.school}</p>
                 <p className="entry-muted">Courses: {education.courses}</p>
-                <a className="button button-accent button-small" href={profile.resume} target="_blank" rel="noreferrer">
-                  Résumé (PDF)
+                <a className="button button-accent button-small" href={education.certificate} target="_blank" rel="noreferrer">
+                  Degree (PDF)
                 </a>
               </div>
             </div>
@@ -92,7 +92,7 @@ export default function Home() {
             <p className="kicker">Introduction</p>
             <h2 className="display-1">Backend and AI engineer.</h2>
             <p>
-              I graduated in Software Engineering from Toronto Metropolitan University in April 2026. I build backend services and AI
+              I graduated in Computer Engineering from Toronto Metropolitan University in June 2026. I build backend services and AI
               features, and I care about the parts that keep them running: tests, CI/CD, monitoring and safe releases.
             </p>
           </div>

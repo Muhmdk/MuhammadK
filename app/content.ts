@@ -40,16 +40,18 @@ export const experience = {
 };
 
 export const education = {
-  dates: "Graduated April 2026",
-  degree: "Bachelor of Engineering, Software Engineering",
+  dates: "Graduated June 2026",
+  degree: "Bachelor of Engineering (Honours), Computer Engineering",
   school: "Toronto Metropolitan University",
   courses: "Machine Learning, Distributed Systems, Algorithms, Databases, Software Architecture",
+  certificate: "/Muhammad-Khan-Degree.pdf",
 };
 
 export const facts = [
   { label: "Based in", value: "Toronto, ON" },
-  { label: "Degree", value: "B.Eng. Software Engineering" },
+  { label: "Degree", value: "B.Eng. (Honours), Computer Engineering" },
   { label: "School", value: "Toronto Metropolitan University" },
+  { label: "Graduated", value: "June 2026" },
   { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
   { label: "GitHub", value: "github.com/Muhmdk", href: profile.github },
   { label: "LinkedIn", value: "linkedin.com/in/muhmdk", href: profile.linkedin },
