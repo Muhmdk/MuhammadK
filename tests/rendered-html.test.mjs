@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { inflateSync } from "node:zlib";
 
 async function render() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -102,6 +103,26 @@ test("shows each project with a link to its code", async () => {
     assert.ok(page.includes(`href="${href}"`), `missing code link for ${name}`);
   }
   assert.ok(page.includes('href="https://muhmdk.github.io/AgentHub/"'));
+});
+
+test("serves a one-page résumé PDF", async () => {
+  const pdf = await readFile(new URL("../public/Muhammad-Khan-Resume.pdf", import.meta.url));
+  assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+  const raw = pdf.toString("latin1");
+  let objects = raw;
+  for (const match of raw.matchAll(/stream\r?\n/g)) {
+    const start = match.index + match[0].length;
+    const end = raw.indexOf("endstream", start);
+    try {
+      objects += inflateSync(pdf.subarray(start, end)).toString("latin1");
+    } catch {
+      // Not a deflate stream (or not one we need).
+    }
+  }
+  const counts = [...objects.matchAll(/\/Type\s*\/Pages\b[^>]*?\/Count\s+(\d+)|\/Count\s+(\d+)[^>]*?\/Type\s*\/Pages\b/g)].map(
+    (match) => Number(match[1] ?? match[2]),
+  );
+  assert.deepEqual(counts, [1], "résumé should be exactly one page");
 });
 
 test("links to résumé, GitHub, LinkedIn and email", async () => {
