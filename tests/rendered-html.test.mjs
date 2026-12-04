@@ -3,13 +3,13 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { inflateSync } from "node:zlib";
 
-async function render() {
+async function render(url = "http://localhost/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", {
+    new Request(url, {
       headers: { accept: "text/html" },
     }),
     {
@@ -42,6 +42,47 @@ test("server-renders the page with metadata", async () => {
   assert.match(page, /<h1 class="hero-name" aria-label="Muhammad Khan">/);
   assert.match(page, /src="\/portrait-grad\.webp"/);
   assert.doesNotMatch(page, /Your site is taking shape|Building your site/);
+});
+
+test("points canonical and share tags at https://muhammadk.dev", async () => {
+  const page = await html();
+  assert.match(page, /<link rel="canonical" href="https:\/\/muhammadk\.dev\/?"/);
+  assert.match(page, /<meta property="og:url" content="https:\/\/muhammadk\.dev\/?"/);
+  assert.match(page, /<meta property="og:image" content="https:\/\/muhammadk\.dev\/og-v4\.png"/);
+  assert.match(page, /<meta name="twitter:image" content="https:\/\/muhammadk\.dev\/og-v4\.png"/);
+  assert.doesNotMatch(page, /workers\.dev|localhost/);
+});
+
+test("redirects www.muhammadk.dev to the bare domain, keeping path and query", async () => {
+  for (const [from, to] of [
+    ["https://www.muhammadk.dev/", "https://muhammadk.dev/"],
+    ["https://www.muhammadk.dev/Muhammad-Khan-Resume.pdf?x=1&y=2", "https://muhammadk.dev/Muhammad-Khan-Resume.pdf?x=1&y=2"],
+    ["http://WWW.muhammadk.dev/some/path", "https://muhammadk.dev/some/path"],
+  ]) {
+    const response = await render(from);
+    assert.equal(response.status, 301, from);
+    assert.equal(response.headers.get("location"), to, from);
+  }
+});
+
+test("serves the site normally on muhammadk.dev and workers.dev hosts", async () => {
+  for (const url of [
+    "https://muhammadk.dev/",
+    "https://muhammadk.muhammadlivee.workers.dev/",
+    "https://redesign-muhammadk.muhammadlivee.workers.dev/",
+  ]) {
+    const response = await render(url);
+    assert.equal(response.status, 200, url);
+    assert.match(await response.text(), /<h1 class="hero-name" aria-label="Muhammad Khan">/, url);
+  }
+});
+
+test("ships robots.txt and sitemap.xml for https://muhammadk.dev", async () => {
+  const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Sitemap: https:\/\/muhammadk\.dev\/sitemap\.xml$/m);
+  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  assert.match(sitemap, /<loc>https:\/\/muhammadk\.dev\/<\/loc>/);
 });
 
 test("renders every section the sidebar links to", async () => {

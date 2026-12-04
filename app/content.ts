@@ -1,3 +1,6 @@
+// Production domain: canonical URL, share cards, robots.txt and sitemap.xml all use it.
+export const siteUrl = "https://muhammadk.dev";
+
 export const profile = {
   name: "Muhammad Khan",
   role: "Software Engineer",
